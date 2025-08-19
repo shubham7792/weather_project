@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Weather App</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <div class="weather-app container" role="main" aria-label="Weather application">
+        <form action="" method="POST">
+            {% csrf_token %}
+            <div class="search-box search">
+                <input type="text" placeholder="Hyderabad" aria-label="Search location" id="search_input" />
+                <button id="search_btn" class="search-btn" type="button">search</button>
+            </div>
+
+            <h1 class="location" aria-live="polite">Hyderabad, IN</h1>
+            <p class="date" aria-live="polite">Sunday 22 November 2020</p>
+            <div class="temperature" aria-live="polite">
+                28<sup>°C</sup>
+            </div>
+            <div class="weather-desc" aria-live="polite"><em>Haze</em></div>
+            <div class="temp-range" aria-live="polite">27°C / 29°C</div>
+        </form>
+    </div>
+
+</body>
+<script src="{% static 'js/script.js' %}"></script>
+
+</html>
